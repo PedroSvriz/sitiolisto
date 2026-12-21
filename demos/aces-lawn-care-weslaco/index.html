@@ -112,6 +112,8 @@ footer b{color:#fff}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:55;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e5e5e0}
 .mbar a{flex:1;justify-content:center}
 @media(max-width:700px){.mbar{display:flex}}
+/* asistente de voz (ElevenLabs): en el celular se sube para no tapar la barra de llamar */
+@media(max-width:700px){.asist{position:fixed;inset:0;transform:translateY(-74px);pointer-events:none;z-index:56}.asist elevenlabs-convai{pointer-events:auto}}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:14px 20px;border-radius:14px;font-size:14.5px;max-width:90vw;display:none;z-index:70}
 </style>
 </head>
@@ -253,5 +255,8 @@ function demoSubmit(e){e.preventDefault();var t=document.getElementById('toast')
 t.textContent=document.documentElement.dataset.lang==='es'?'Demo: en el sitio real, este pedido le llega directo a su teléfono y email.':'Demo: on the live site, this request goes straight to your phone and email.';
 t.style.display='block';setTimeout(function(){t.style.display='none'},4200);return false}
 </script>
+
+<div class="asist"><elevenlabs-convai agent-id="agent_8901mack6txeeqbtk64s9fpwkj70" dynamic-variables='{"ciudad": "Weslaco, TX", "demo_url": "https://pedrosvriz.github.io/sitiolisto/demos/aces-lawn-care-weslaco/", "lead_id": "25", "negocio": "Ace\u0027s Lawn Care", "negocio_en": "Ace\u0027s Lawn Care", "rubro": "Jardiner\u00eda y paisajismo"}'></elevenlabs-convai></div>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 </body>
 </html>
